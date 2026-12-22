@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZOGU – The Most Suspicious Dog on Solana</title>
+<meta name="description" content="ZOGU is a meme coin on Solana. A fluffy dog in a top hat who watches the chart with a side-eye. No roadmap, no promises, just meme energy.">
+<meta property="og:title" content="ZOGU – The Most Suspicious Dog on Solana">
+<meta property="og:description" content="A fluffy dog in a top hat, side-eyeing the chart. Meme coin on Solana.">
+<meta property="og:image" content="logo.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  @property --ga { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+  @property --gao { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+  @property --gp { syntax: "<percentage>"; initial-value: 5%; inherits: false; }
+  @property --gs { syntax: "<color>"; initial-value: white; inherits: false; }
+  @property --beam { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+
+  :root { --bg:#0b1220; --card:#111a2e; --line:#1f2a44; --gold:#f5b301; --gold2:#ffd666; --muted:#9aa4b8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: #e8ecf5; line-height: 1.6; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(11,18,32,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.4rem; color: var(--gold); }
+  .brand img { width: 42px; height: 42px; }
+
+  /* Shiny button */
+  .shiny {
+    --base:#0b1220; --accent:var(--gold); --soft:var(--gold2);
+    --dur:3s; --tr:.8s cubic-bezier(.25,1,.5,1);
+    isolation: isolate; position: relative; overflow: hidden; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 1rem 2rem; font-size: 1.05rem; font-weight: 600; color: #fff;
+    border: 1px solid transparent; border-radius: 32px; font-family: inherit;
+    background:
+      linear-gradient(var(--base), var(--base)) padding-box,
+      conic-gradient(from calc(var(--ga) - var(--gao)), transparent, var(--accent) var(--gp), var(--gs) calc(var(--gp)*2), var(--accent) calc(var(--gp)*3), transparent calc(var(--gp)*4)) border-box;
+    box-shadow: inset 0 0 0 1px #1a1818;
+    transition: var(--tr); transition-property: --gao, --gp, --gs;
+  }
+  .shiny.small { padding: .6rem 1.3rem; font-size: .95rem; }
+  .shiny.solid { --base: var(--gold); --accent: #fff3c4; color: #111; }
+  .shiny::before, .shiny::after, .shiny span::before { content: ""; pointer-events: none; position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: -1; }
+  .shiny:active { translate: 0 1px; }
+  .shiny::before {
+    width: calc(100% - 6px); height: calc(100% - 6px);
+    background: radial-gradient(circle at 2px 2px, white .5px, transparent 0) padding-box;
+    background-size: 4px 4px; background-repeat: space;
+    mask-image: conic-gradient(from calc(var(--ga) + 45deg), black, transparent 10% 90%, black);
+    border-radius: inherit; opacity: .4;
+  }
+  .shiny::after {
+    width: 100%; aspect-ratio: 1;
+    background: linear-gradient(-50deg, transparent, var(--accent), transparent);
+    mask-image: radial-gradient(circle at bottom, transparent 40%, black); opacity: .6;
+  }
+  .shiny span { z-index: 1; }
+  .shiny span::before { width: calc(100% + 1rem); height: calc(100% + 1rem); box-shadow: inset 0 -1ex 2rem 4px var(--accent); opacity: 0; transition: opacity var(--tr); animation: breathe 4.5s linear infinite; }
+  .shiny, .shiny::before { animation: spin var(--dur) linear infinite, spin calc(var(--dur)/.4) linear infinite reverse paused; animation-composition: add; }
+  .shiny::after { animation: shimmer var(--dur) linear infinite, shimmer calc(var(--dur)/.4) linear infinite reverse paused; animation-composition: add; }
+  .shiny:is(:hover,:focus-visible) { --gp: 20%; --gao: 95deg; --gs: var(--soft); }
+  .shiny:is(:hover,:focus-visible), .shiny:is(:hover,:focus-visible)::before, .shiny:is(:hover,:focus-visible)::after { animation-play-state: running; }
+  .shiny:is(:hover,:focus-visible) span::before { opacity: 1; }
+  @keyframes spin { to { --ga: 360deg; } }
+  @keyframes shimmer { to { rotate: 360deg; } }
+  @keyframes breathe { 0%,100% { scale: 1; } 50% { scale: 1.2; } }
+
+  /* Border beam */
+  .beam { position: relative; border-radius: 20px; padding: 1.5px; background: var(--line); overflow: hidden; }
+  .beam::before {
+    content: ""; position: absolute; inset: -50%;
+    background: conic-gradient(from var(--beam), transparent 0 70%, #ff5f6d 78%, var(--gold) 84%, #4facfe 90%, transparent 96%);
+    animation: beam 4s linear infinite;
+  }
+  .beam > .inner { position: relative; border-radius: 19px; background: var(--card); padding: 24px; height: 100%; }
+  @keyframes beam { to { --beam: 360deg; } }
+
+  /* Hero */
+  .hero { text-align: center; padding: 50px 0 30px; }
+  .hero-logo { width: min(300px, 72vw); filter: drop-shadow(0 0 40px rgba(245,179,1,.35)); animation: float 4s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-12px) rotate(-2deg); } }
+  .hero h1 { font-size: clamp(3rem, 12vw, 5.5rem); font-weight: 900; color: var(--gold); letter-spacing: 2px; line-height: 1.1; margin-top: 16px; }
+  .hero p { color: var(--muted); font-size: 1.2rem; margin: 8px 0 28px; }
+  .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .ca { margin: 28px auto 0; max-width: 520px; }
+  .ca .inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
+  .ca code { font-size: .9rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .copy { background: none; border: 0; color: var(--gold); cursor: pointer; font-weight: 600; font-size: .9rem; }
+
+  section { padding: 30px 0; }
+  h2 { font-size: 2rem; color: var(--gold); margin-bottom: 16px; }
+  .about p { color: var(--muted); font-size: 1.05rem; }
+  .socials, .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .step .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: #111; font-weight: 800; margin-bottom: 10px; }
+  .step h3 { margin-bottom: 6px; }
+  .step p { color: var(--muted); font-size: .95rem; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 30px 20px 40px; border-top: 1px solid var(--line); margin-top: 20px; }
+  .toast { position: fixed; bottom: 24px; left: 50%; translate: -50% 20px; background: var(--gold); color: #111; padding: 10px 20px; border-radius: 30px; font-weight: 700; opacity: 0; transition: .3s; pointer-events: none; }
+  .toast.show { opacity: 1; translate: -50% 0; }
+
+  @media (max-width: 700px) {
+    .socials, .grid3 { grid-template-columns: 1fr; }
+    .btns .shiny { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand"><img src="logo.png" alt="ZOGU logo"> ZOGU</a>
+    <a href="PUMP_FUN_LINK" target="_blank" rel="noopener" class="shiny small solid"><span>Buy</span></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <img class="hero-logo" src="logo.png" alt="ZOGU – a fluffy dog with a top hat on a gold coin">
+    <h1>ZOGU</h1>
+    <p>The most suspicious dog on Solana 👀</p>
+    <div class="btns">
+      <a href="PUMP_FUN_LINK" target="_blank" rel="noopener" class="shiny solid"><span>Buy on Pump.fun ↗</span></a>
+      <button class="shiny" onclick="copyCA()"><span>Copy Contract ⧉</span></button>
+    </div>
+    <div class="beam ca">
+      <div class="inner">
+        <code id="ca">CONTRACT_ADDRESS</code>
+        <button class="copy" onclick="copyCA()">Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="beam"><div class="inner">
+      <h2>About</h2>
+      <p>Meet ZOGU 🐕🎩, the most suspicious dog on Solana. He doesn't bark, he doesn't beg, he just watches the chart with that side-eye and a fancy top hat. No roadmap, no fake promises, just pure meme energy and a community of dog lovers. If you've ever been judged by your own dog, you already know ZOGU. Welcome to the pack.</p>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>Community</h2>
+    <div class="socials">
+      <a href="X_LINK" target="_blank" rel="noopener" class="shiny"><span>𝕏 Twitter</span></a>
+      <a href="TELEGRAM_LINK" target="_blank" rel="noopener" class="shiny"><span>✈ Telegram</span></a>
+      <a href="DEXSCREENER_LINK" target="_blank" rel="noopener" class="shiny"><span>📈 DexScreener</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>How to buy</h2>
+    <div class="grid3">
+      <div class="beam step"><div class="inner"><div class="num">1</div><h3>Get Phantom</h3><p>Download the Phantom wallet on your phone or browser.</p></div></div>
+      <div class="beam step"><div class="inner"><div class="num">2</div><h3>Get SOL</h3><p>Buy some SOL and send it to your Phantom wallet.</p></div></div>
+      <div class="beam step"><div class="inner"><div class="num">3</div><h3>Swap for ZOGU</h3><p>Open Pump.fun, paste the contract address and swap.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 ZOGU. Meme coin for fun, with no promise of value or returns. Not financial advice.</footer>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+  function copyCA() {
+    const ca = document.getElementById('ca').textContent.trim();
+    navigator.clipboard.writeText(ca).then(() => {
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1500);
+    });
+  }
+</script>
+</body>
+</html>
