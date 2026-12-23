@@ -1,361 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Team br0tex – Our Meme Coins on Solana & Pump.fun</title>
-<meta name="description" content="All meme coins launched by Team br0tex on Pump.fun and Solana, in one place: live price, market cap, chart, contract address and buy links.">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0a0a0b">
-<link rel="canonical" href="https://zogucoin.vercel.app/">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="br0tex">
-<meta property="og:url" content="https://zogucoin.vercel.app/">
-<meta property="og:title" content="Team br0tex – Our Meme Coins on Pump.fun">
-<meta property="og:description" content="Every meme coin launched by Team br0tex, with live price, chart and buy links.">
-<meta property="og:image" content="https://zogucoin.vercel.app/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Team br0tex – Our Meme Coins on Pump.fun">
-<meta name="twitter:description" content="Every meme coin launched by Team br0tex, with live price, chart and buy links.">
-<meta name="twitter:image" content="https://zogucoin.vercel.app/og-image.png">
-
-<link rel="icon" type="image/png" href="/logo.png">
-<link rel="apple-touch-icon" href="/logo.png">
-
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Team br0tex","alternateName":"br0tex","url":"https://zogucoin.vercel.app/","description":"Meme coins launched by Team br0tex on Pump.fun.","image":"https://zogucoin.vercel.app/og-image.png"}
-</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-  @property --ga { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-  @property --gao { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-  @property --gp { syntax: "<percentage>"; initial-value: 5%; inherits: false; }
-  @property --gs { syntax: "<color>"; initial-value: white; inherits: false; }
-  @property --beam { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-
-  :root { --bg:#0a0a0b; --card:#131316; --line:#232328; --gold:#f5b301; --gold2:#ffd666; --muted:#a3adc2;
-          --head:"Fredoka", system-ui, sans-serif; --body:"Nunito", system-ui, sans-serif; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: var(--body); background: var(--bg); color: #e8ecf5; line-height: 1.65; overflow-x: hidden; }
-  h1, h2, h3, .brand, .shiny, .num, .copy, .toast { font-family: var(--head); }
-  a { color: inherit; text-decoration: none; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-
-  header { position: sticky; top: 0; z-index: 10; background: rgba(10,10,11,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.5rem; color: var(--gold); }
-  .brand img { width: 42px; height: 42px; }
-
-  /* Border beam (21st.dev style): dark fill, soft colorful light running around the edge */
-  .shiny, .beam {
-    --fill: #18181b; --r: 32px; --spd: 5s;
-    --beamg: conic-gradient(from var(--beam), transparent 0 55%, #ff4ecd 68%, #8b5cf6 78%, #38bdf8 88%, transparent 97%);
-    position: relative; isolation: isolate; overflow: hidden;
-    background: var(--fill); border-radius: var(--r);
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), inset 0 1px 0 rgba(255,255,255,.05), inset 0 0 50px rgba(255,255,255,.02);
-  }
-  .shiny::before, .shiny::after, .beam::before, .beam::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
-    background: var(--beamg); animation: beam var(--spd) linear infinite;
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  }
-  .shiny::before, .beam::before { padding: 1px; opacity: .9; }
-  .shiny::after, .beam::after { padding: 0; filter: blur(10px); opacity: .55;
-    -webkit-mask: radial-gradient(farthest-side, transparent 72%, #000 100%); -webkit-mask-composite: source-over;
-    mask: radial-gradient(farthest-side, transparent 72%, #000 100%); }
-  @keyframes beam { to { --beam: 360deg; } }
-
-  .shiny {
-    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 1rem 2rem; font-size: 1.05rem; font-weight: 600; letter-spacing: .2px; color: #e4e4e7;
-    border: 0; transition: transform .2s, color .2s, box-shadow .3s;
-  }
-  .shiny span { position: relative; z-index: 1; }
-  .shiny:hover, .shiny:focus-visible { color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), inset 0 0 30px rgba(139,92,246,.18); }
-  .shiny:hover::after, .shiny:focus-visible::after { opacity: .8; }
-  .shiny:active { transform: translateY(1px); }
-  .shiny.small { padding: .55rem 1.3rem; font-size: .95rem; }
-  .shiny.solid { color: #fff; --fill: #202024; }
-  .shiny.solid::after { opacity: .6; }
-
-  .beam { --r: 20px; --fill: #131316; --spd: 7s; }
-  .beam::after { opacity: .35; }
-  .beam > .inner { position: relative; z-index: 1; padding: 24px; height: 100%; background: none; border-radius: inherit; }
-
-  .hero { text-align: center; padding: 50px 0 30px; }
-  .hero-logo { width: min(300px, 72vw); height: auto; filter: drop-shadow(0 0 40px rgba(245,179,1,.35)); animation: float 4s ease-in-out infinite; }
-  @keyframes float { 50% { transform: translateY(-12px) rotate(-2deg); } }
-  .hero h1 { font-size: clamp(3.2rem, 13vw, 6rem); font-weight: 700; color: var(--gold); letter-spacing: 1px; line-height: 1.05; margin-top: 16px; }
-  .hero p { color: var(--muted); font-size: 1.2rem; font-weight: 600; margin: 8px 0 28px; }
-  .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .ca { margin: 28px auto 0; max-width: 520px; }
-  .ca .inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
-  .ca code { font-family: ui-monospace, Menlo, monospace; font-size: .9rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .copy { background: none; border: 0; color: #c4b5fd; cursor: pointer; font-weight: 600; font-size: 1rem; }
-
-  section { padding: 30px 0; }
-  h2 { font-size: 2.1rem; font-weight: 700; color: var(--gold); margin-bottom: 16px; }
-  .about p { color: var(--muted); font-size: 1.08rem; }
-  .socials, .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .step .num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #202024; color: #fff; font-weight: 700; margin-bottom: 10px; }
-  .step h3 { font-weight: 600; font-size: 1.25rem; margin-bottom: 6px; }
-  .step p { color: var(--muted); font-size: .98rem; }
-  footer { text-align: center; color: var(--muted); font-size: .88rem; padding: 30px 20px 40px; border-top: 1px solid var(--line); margin-top: 20px; }
-  .toast { position: fixed; bottom: 24px; left: 50%; translate: -50% 20px; background: #202024; color: #fff; padding: 10px 22px; border-radius: 30px; font-weight: 600; opacity: 0; transition: .3s; pointer-events: none; }
-  .toast.show { opacity: 1; translate: -50% 0; }
-
-  @media (max-width: 700px) {
-    .socials, .grid3 { grid-template-columns: 1fr; }
-    .btns .shiny { width: 100%; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
-
-  /* Coin list */
-  .hero h1.sm { font-size: clamp(2.4rem, 9vw, 4.2rem); }
-  .tools { display:flex; gap:12px; margin-bottom:18px; }
-  .search { flex:1; background:#18181b; border:1px solid var(--line); border-radius:30px; padding:.8rem 1.2rem; color:#fff; font-family:var(--body); font-size:1rem; outline:none; }
-  .search:focus { border-color: #8b5cf6; }
-  .coins { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:16px; }
-  .coin { cursor:pointer; transition: transform .25s; }
-  .coin:hover { transform: translateY(-4px); }
-  .coin .inner { display:flex; flex-direction:column; gap:12px; padding:18px; }
-  .ctop { display:flex; align-items:center; gap:12px; }
-  .ava { width:56px; height:56px; border-radius:50%; object-fit:cover; background:#1d1d21; flex:none; display:grid; place-items:center; font-family:var(--head); font-weight:700; color:var(--gold); font-size:1.4rem; }
-  .cname { font-family:var(--head); font-weight:700; font-size:1.25rem; line-height:1.2; }
-  .csym { color:var(--muted); font-weight:700; font-size:.9rem; }
-  .cdesc { color:var(--muted); font-size:.95rem; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
-  .stat { background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:12px; padding:8px; text-align:center; }
-  .stat b { display:block; font-family:var(--head); font-size:1rem; }
-  .stat small { color:var(--muted); font-size:.72rem; }
-  .up { color:#3ddc84; } .down { color:#ff5f6d; }
-  .cbtns { display:flex; gap:8px; }
-  .cbtns .shiny { flex:1; padding:.6rem .8rem; font-size:.95rem; }
-  .empty { text-align:center; color:var(--muted); padding:30px; grid-column:1/-1; }
-
-  /* Modal */
-  .modal { position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.8); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:16px; }
-  .modal.open { display:flex; }
-  .modal .beam { width:min(560px,100%); max-height:90vh; }
-  .modal .inner { overflow-y:auto; max-height:calc(90vh - 3px); display:flex; flex-direction:column; gap:14px; }
-  .mclose { position:absolute; top:12px; right:14px; background:none; border:0; color:var(--muted); font-size:1.6rem; cursor:pointer; z-index:2; }
-  .mhead { display:flex; align-items:center; gap:14px; }
-  .mhead .ava { width:80px; height:80px; font-size:2rem; }
-  .mdesc { color:#d3d9e6; white-space:pre-line; }
-  .mca { display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
-  .mca code { flex:1; font-family:ui-monospace,Menlo,monospace; font-size:.85rem; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .mlinks { display:flex; gap:8px; flex-wrap:wrap; }
-  .mlinks .shiny { flex:1; min-width:130px; white-space:nowrap; padding:.7rem 1rem; font-size:.95rem; }
-  @media (max-width:700px){ .tools { flex-direction:column; } }
-  .team-tag { display:inline-block; margin-top:14px; padding:.35rem 1rem; border-radius:30px; border:1px solid var(--line); background:#18181b; color:var(--muted); font-size:.95rem; }
-  .team-tag b { color:#c4b5fd; }
-  .by { font-size:.75rem; color:#c4b5fd; font-weight:700; }
-  .team { display:flex; gap:16px; align-items:center; }
-  .team h3 { font-family:var(--head); font-size:1.3rem; }
-  .team p { color:var(--muted); }
-  .chart { flex:none; width:100%; height:380px; min-height:380px; border:0; border-radius:14px; background:#0f0f12; }
-  .new { font-size:.7rem; background:#8b5cf6; color:#fff; padding:2px 8px; border-radius:20px; margin-left:6px; vertical-align:middle; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Coins</title>
+  <meta name="description" content="Every coin I launch on pump.fun, in one place. Live charts, contract addresses and the story behind each one." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
 
-<header>
-  <div class="wrap">
-    <a href="/" class="brand"><img src="/logo.png" alt="br0tex logo" width="42" height="42"> br0tex</a>
-    <a href="#coins" class="shiny small solid"><span>Coins</span></a>
-  </div>
-</header>
+  <header class="nav">
+    <a href="#top" class="brand"><span class="brand-dot"></span><span data-site="name">My Coins</span></a>
+    <nav class="nav-links">
+      <a href="#coins">Coins</a>
+      <a href="#how">How to buy</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#coins" class="shiny small"><span>Launches</span></a>
+  </header>
 
-<main class="wrap">
-  <section class="hero">
-    <img class="hero-logo" src="/logo.png" alt="Team br0tex logo" width="300" height="300" style="width:min(200px,50vw)">
-    <div class="team-tag">Made by <b>Team br0tex</b></div>
-    <h1 class="sm">Our Meme Coins</h1>
-    <p>Every coin Team br0tex launched on Pump.fun, in one place 👀</p>
-    <div class="btns">
-      <a href="#coins" class="shiny solid"><span>See all coins ↓</span></a>
-      <a href="X_LINK" target="_blank" rel="noopener" class="shiny"><span>𝕏 Follow us</span></a>
-    </div>
-  </section>
-
-  <section id="coins">
-    <h2>Coins</h2>
-    <div class="tools">
-      <input class="search" id="q" placeholder="Search name or symbol..." oninput="render()">
-    </div>
-    <div class="coins" id="list"></div>
-  </section>
-
-  <section id="team">
-    <h2>The Team</h2>
-    <div class="beam"><div class="inner team">
-      <div class="ava">B</div>
-      <div><h3>Team br0tex</h3><p>We are the creators behind every coin on this page. New launches show up here as soon as we post them.</p></div>
-    </div></div>
-  </section>
-
-  <section id="how-to-buy">
-    <h2>How to buy</h2>
-    <div class="grid3">
-      <div class="beam step"><div class="inner"><div class="num">1</div><h3>Get Phantom</h3><p>Download the Phantom wallet on your phone or browser.</p></div></div>
-      <div class="beam step"><div class="inner"><div class="num">2</div><h3>Get SOL</h3><p>Buy some SOL and send it to your Phantom wallet.</p></div></div>
-      <div class="beam step"><div class="inner"><div class="num">3</div><h3>Pick a coin</h3><p>Tap a coin here, then buy it on Pump.fun.</p></div></div>
-    </div>
-  </section>
-</main>
-
-<div class="modal" id="modal" onclick="if(event.target===this)closeM()">
-  <div class="beam"><button class="mclose" onclick="closeM()" aria-label="Close">×</button><div class="inner" id="mbody"></div></div>
-</div>
-
-<footer>© 2026 Team br0tex. Meme coins for fun, with no promise of value or returns. Not financial advice.</footer>
-<div class="toast" id="toast">Copied!</div>
-
-<script>
-/* =========================================================
-   👇 فقط این قسمت رو عوض کن.
-   برای هر کوین فقط لینک پامپ‌فان یا آدرس (CA) کافیه.
-   اسم، نماد، لوگو، قیمت و نمودار خودش از DexScreener میاد.
-   description و x / telegram / website اختیاریه.
-
-   کوین‌هایی که توی کانال تلگرام پست می‌کنی هم خودکار اضافه می‌شن
-   (فایل api/coins.js). اینجا لازم نیست بنویسیشون.
-   ========================================================= */
-const TEAM = "br0tex";
-const COINS = [
-  {
-    address: "https://pump.fun/coin/CONTRACT_ADDRESS",
-    name: "ZOGU", symbol: "ZOGU", logo: "/logo.png",
-    description: "The most suspicious dog on Solana 🐕🎩. He doesn't bark, he doesn't beg, he just watches the chart with that side-eye and a fancy top hat."
-  },
-  // { address: "https://pump.fun/coin/آدرس_کوین_بعدی", description: "توضیح" },
-];
-/* ======================= پایان قسمت تغییر ======================= */
-
-const live = {};
-const ADDR = /[1-9A-HJ-NP-Za-km-z]{32,44}/;
-const toAddr = v => { v = String(v || "").trim(); const m = v.match(/pump\.fun\/(?:coin\/)?([1-9A-HJ-NP-Za-km-z]{32,44})/) || v.match(ADDR); return m ? (m[1] || m[0]) : v; };
-const isAddr = a => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a || "");
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money = n => n == null ? "—" : n >= 1e9 ? "$" + (n/1e9).toFixed(2) + "B" : n >= 1e6 ? "$" + (n/1e6).toFixed(2) + "M" : n >= 1e3 ? "$" + (n/1e3).toFixed(1) + "K" : "$" + Number(n).toFixed(0);
-const price = p => { if (p == null) return "—"; p = Number(p); return p >= 1 ? "$" + p.toFixed(3) : "$" + p.toPrecision(3); };
-const chg = c => c == null ? '<b>—</b>' : `<b class="${c >= 0 ? 'up' : 'down'}">${c >= 0 ? '+' : ''}${Number(c).toFixed(1)}%</b>`;
-const pumpUrl = a => "https://pump.fun/coin/" + a;
-const short = a => a.length > 10 ? a.slice(0, 4) + "…" + a.slice(-4) : a;
-
-let all = COINS.map(c => ({ ...c, address: toAddr(c.address) }));
-const nm = c => c.name || live[c.address]?.name || short(c.address);
-const sy = c => c.symbol || live[c.address]?.symbol || "";
-
-function ava(c) {
-  const src = c.logo || live[c.address]?.img;
-  return src ? `<img class="ava" src="${esc(src)}" alt="${esc(nm(c))} logo" loading="lazy">`
-             : `<div class="ava">${esc((sy(c) || nm(c) || "?")[0])}</div>`;
-}
-const isNew = c => c.date && Date.now() - new Date(c.date) < 3 * 864e5;
-
-function render() {
-  const q = document.getElementById('q').value.trim().toLowerCase();
-  const list = all.map((c, i) => ({ c, i })).filter(({ c }) => !q || (nm(c) + " " + sy(c) + " " + c.address).toLowerCase().includes(q));
-  document.getElementById('list').innerHTML = list.length ? list.map(({ c, i }) => {
-    const d = live[c.address] || {};
-    return `<div class="beam coin" onclick="openM(${i})"><div class="inner">
-      <div class="ctop">${ava(c)}<div><div class="cname">${esc(nm(c))}${isNew(c) ? '<span class="new">NEW</span>' : ''}</div><div class="csym">${sy(c) ? "$" + esc(sy(c)) : ""}</div><div class="by">by Team ${esc(TEAM)}</div></div></div>
-      <div class="cdesc">${esc(c.description || "")}</div>
+  <main id="top">
+    <section class="hero">
+      <div class="pill"><span class="live-dot"></span> Live on pump.fun · Solana</div>
+      <h1>Coins born on Solana.<br /><span class="grad">Built in public.</span></h1>
+      <p class="lead" data-site="tagline">Every coin I launch, in one place.</p>
+      <div class="hero-cta">
+        <a href="#coins" class="shiny"><span>Explore the coins</span></a>
+        <a href="#how" class="ghost">How to buy →</a>
+      </div>
       <div class="stats">
-        <div class="stat"><b>${price(d.price)}</b><small>Price</small></div>
-        <div class="stat"><b>${money(d.mcap)}</b><small>Market cap</small></div>
-        <div class="stat">${chg(d.ch24)}<small>24h</small></div>
+        <div class="stat"><b id="stat-count">–</b><small>Coins launched</small></div>
+        <div class="stat"><b id="stat-mcap">–</b><small>Combined market cap</small></div>
+        <div class="stat"><b id="stat-vol">–</b><small>24h volume</small></div>
       </div>
-      <div class="cbtns">
-        <a class="shiny solid" href="${pumpUrl(esc(c.address))}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><span>Buy ↗</span></a>
-        <button class="shiny" onclick="event.stopPropagation();copy('${esc(c.address)}')"><span>Copy CA</span></button>
-      </div>
-    </div></div>`;
-  }).join("") : '<div class="empty">No coins yet.</div>';
-}
+    </section>
 
-function openM(i) {
-  const c = all[i], d = live[c.address] || {};
-  const link = (u, t) => u ? `<a class="shiny" href="${esc(u)}" target="_blank" rel="noopener"><span>${t}</span></a>` : "";
-  const chart = isAddr(c.address) ? `<iframe class="chart" src="https://dexscreener.com/solana/${c.address}?embed=1&theme=dark&info=0&trades=0" title="Chart" loading="lazy"></iframe>` : "";
-  document.getElementById('mbody').innerHTML = `
-    <div class="mhead">${ava(c)}<div><div class="cname" style="font-size:1.7rem">${esc(nm(c))}</div><div class="csym">${sy(c) ? "$" + esc(sy(c)) : ""}</div><div class="by">by Team ${esc(TEAM)}</div></div></div>
-    <div class="stats">
-      <div class="stat"><b>${price(d.price)}</b><small>Price</small></div>
-      <div class="stat"><b>${money(d.mcap)}</b><small>Market cap</small></div>
-      <div class="stat">${chg(d.ch24)}<small>24h</small></div>
-      <div class="stat"><b>${money(d.vol)}</b><small>Volume 24h</small></div>
-      <div class="stat"><b>${money(d.liq)}</b><small>Liquidity</small></div>
-      <div class="stat">${chg(d.ch1)}<small>1h</small></div>
+    <div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+
+    <section id="coins" class="section">
+      <div class="section-head">
+        <span class="eyebrow">The launches</span>
+        <h2>Pick a coin. Read the story. Watch it live.</h2>
+        <p>Tap any card for the full page: chart, contract address and where to buy.</p>
+      </div>
+      <div class="toolbar">
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="new">New</button>
+          <button class="tab" data-filter="trending">Trending</button>
+          <button class="tab" data-filter="graduated">Graduated</button>
+        </div>
+        <input id="search" class="search" type="search" placeholder="Search name or ticker…" />
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>No coins match that search.</p>
+    </section>
+
+    <section id="how" class="section">
+      <div class="section-head">
+        <span class="eyebrow">How to buy</span>
+        <h2>From zero to holder in four steps.</h2>
+      </div>
+      <div class="steps">
+        <div class="card step"><span class="num">01</span><h3>Get a wallet</h3><p>Install Phantom or Solflare on your phone or browser. Takes a minute.</p></div>
+        <div class="card step"><span class="num">02</span><h3>Add some SOL</h3><p>Buy SOL on any exchange and send it to your wallet address.</p></div>
+        <div class="card step"><span class="num">03</span><h3>Open the coin</h3><p>Pick a coin here and press “Buy on pump.fun”. Always check the contract address.</p></div>
+        <div class="card step"><span class="num">04</span><h3>Swap &amp; hold</h3><p>Connect your wallet, choose the amount and confirm. Welcome aboard.</p></div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section">
+      <div class="section-head">
+        <span class="eyebrow">Roadmap</span>
+        <h2>Where this is going.</h2>
+      </div>
+      <div class="timeline">
+        <div class="t-item done"><span class="t-dot"></span><div><h3>Phase 1 — Launch</h3><p>First coins live on pump.fun. Community chats open.</p></div></div>
+        <div class="t-item done"><span class="t-dot"></span><div><h3>Phase 2 — Home base</h3><p>This site: every coin, every chart, every address in one trusted place.</p></div></div>
+        <div class="t-item"><span class="t-dot"></span><div><h3>Phase 3 — Graduation</h3><p>Push the strongest coins through the bonding curve onto open DEX trading.</p></div></div>
+        <div class="t-item"><span class="t-dot"></span><div><h3>Phase 4 — More drops</h3><p>New launches announced here first. Holders hear before anyone else.</p></div></div>
+      </div>
+    </section>
+
+    <section id="faq" class="section narrow">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions people ask.</h2>
+      </div>
+      <details class="card faq"><summary>How do I know a link is real?</summary><p>Only trust the contract address shown on this site. Copy it with the button and compare it on pump.fun before you buy.</p></details>
+      <details class="card faq"><summary>What does “Graduated” mean?</summary><p>On pump.fun a coin starts on a bonding curve. When it fills, it moves to open DEX trading — that is graduation.</p></details>
+      <details class="card faq"><summary>Why does a chart say “not available yet”?</summary><p>Very new coins can take a few minutes to appear on chart sites. Refresh a little later.</p></details>
+      <details class="card faq"><summary>Is this financial advice?</summary><p>No. Meme coins are extremely risky. Only use money you can afford to lose.</p></details>
+    </section>
+
+    <section class="section cta-box card">
+      <h2>Next launch drops here first.</h2>
+      <p>Join the community to hear about new coins before anyone else.</p>
+      <div class="hero-cta">
+        <a class="shiny" data-link="telegram" target="_blank" rel="noopener"><span>Join Telegram</span></a>
+        <a class="ghost" data-link="x" target="_blank" rel="noopener">Follow on X →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> <span data-site="name">My Coins</span></span>
+    <span class="muted">Meme coins are high risk. Nothing here is financial advice.</span>
+  </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box">
+      <button class="modal-x" data-close aria-label="Close">✕</button>
+      <div id="modal-content"></div>
     </div>
-    ${chart}
-    <div class="mdesc">${esc(c.description || "")}</div>
-    <div class="mca"><code>${esc(c.address)}</code><button class="copy" onclick="copy('${esc(c.address)}')">Copy</button></div>
-    <div class="mlinks">
-      <a class="shiny solid" href="${pumpUrl(esc(c.address))}" target="_blank" rel="noopener"><span>Pump.fun ↗</span></a>
-      ${link(d.url || ("https://dexscreener.com/solana/" + c.address), "📈 DexScreener")}
-      ${link(c.x || d.x, "𝕏 Twitter")}${link(c.telegram || d.tg, "✈ Telegram")}${link(c.website || d.web, "🌐 Website")}
-    </div>`;
-  document.getElementById('modal').classList.add('open');
-  document.body.style.overflow = "hidden";
-}
-function closeM() { document.getElementById('modal').classList.remove('open'); document.body.style.overflow = ""; }
-document.addEventListener('keydown', e => { if (e.key === "Escape") closeM(); });
+  </div>
 
-function copy(t) {
-  navigator.clipboard.writeText(t).then(() => {
-    const el = document.getElementById('toast'); el.classList.add('show');
-    setTimeout(() => el.classList.remove('show'), 1500);
-  });
-}
+  <div class="toast" id="toast">Copied!</div>
 
-// کوین‌هایی که توی کانال تلگرام پست شدن (از api/coins.js)
-async function loadTelegram() {
-  try {
-    const r = await fetch("/api/coins");
-    if (!r.ok) return;
-    const tg = await r.json();
-    const have = new Set(all.map(c => c.address));
-    const extra = (tg.coins || []).filter(c => isAddr(c.address) && !have.has(c.address));
-    all = [...extra, ...all]; // تازه‌ترین‌ها اول
-  } catch (e) { console.warn("Telegram list not available", e); }
-}
-
-async function loadLive() {
-  const addrs = [...new Set(all.map(c => c.address).filter(isAddr))];
-  for (let i = 0; i < addrs.length; i += 30) {
-    try {
-      const r = await fetch("https://api.dexscreener.com/tokens/v1/solana/" + addrs.slice(i, i + 30).join(","));
-      const pairs = await r.json();
-      for (const p of pairs || []) {
-        const a = p.baseToken?.address; if (!a) continue;
-        const liq = p.liquidity?.usd || 0;
-        if (live[a] && (live[a].liq || 0) >= liq) continue;
-        const soc = t => p.info?.socials?.find(s => s.type === t)?.url;
-        live[a] = { name: p.baseToken?.name, symbol: p.baseToken?.symbol,
-                    price: p.priceUsd, mcap: p.marketCap ?? p.fdv, ch24: p.priceChange?.h24, ch1: p.priceChange?.h1,
-                    vol: p.volume?.h24, liq, url: p.url, img: p.info?.imageUrl,
-                    x: soc("twitter"), tg: soc("telegram"), web: p.info?.websites?.[0]?.url };
-      }
-    } catch (e) { console.warn("DexScreener error", e); }
-  }
-  render();
-}
-
-render();
-loadTelegram().then(() => { render(); loadLive(); });
-setInterval(loadLive, 60000);
-</script>
+  <script src="coins.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
