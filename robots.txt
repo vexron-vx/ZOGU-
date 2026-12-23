@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zogucoin.vercel.app/sitemap.xml
