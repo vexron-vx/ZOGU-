@@ -4,7 +4,9 @@
   --text:#f4f4f7; --muted:#8b8b9a; --blue:#2f4bff; --blue-soft:#8484ff;
   --green:#22e39a; --red:#ff4d6d; --radius:22px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
+button,a{touch-action:manipulation}
 html{scroll-behavior:smooth}
 body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -55,9 +57,11 @@ img{display:block;max-width:100%}
 .shiny span{z-index:1;position:relative}
 .shiny span::before{--size:calc(100% + 1rem);width:var(--size);height:var(--size);box-shadow:inset 0 -1ex 2rem 4px var(--shiny-cta-highlight);opacity:0;transition:opacity var(--transition);animation:calc(var(--duration)*1.5) breathe linear infinite}
 .shiny,.shiny::before,.shiny::after{animation:var(--animation) var(--duration),var(--animation) calc(var(--duration)/.4) reverse paused;animation-composition:add}
-.shiny:is(:hover,:focus-visible){--gradient-percent:20%;--gradient-angle-offset:95deg;--gradient-shine:var(--shiny-cta-highlight-subtle)}
-.shiny:is(:hover,:focus-visible),.shiny:is(:hover,:focus-visible)::before,.shiny:is(:hover,:focus-visible)::after{animation-play-state:running}
-.shiny:is(:hover,:focus-visible) span::before{opacity:1}
+@media (hover:hover){
+.shiny:hover{--gradient-percent:20%;--gradient-angle-offset:95deg;--gradient-shine:var(--shiny-cta-highlight-subtle)}
+.shiny:hover,.shiny:hover::before,.shiny:hover::after{animation-play-state:running}
+.shiny:hover span::before{opacity:1}
+}
 .shiny.small{padding:.7rem 1.4rem;font-size:.92rem}
 .shiny.full{width:100%}
 .shiny.green{--shiny-cta-highlight:#00b36b;--shiny-cta-highlight-subtle:#5dffb9}
@@ -123,7 +127,8 @@ h3{font-size:1.1rem;letter-spacing:-.01em}
 /* coin grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
 .coin{padding:1.4rem;cursor:pointer;transition:transform .35s cubic-bezier(.25,1,.5,1),box-shadow .35s}
-.coin:hover{transform:translateY(-4px);box-shadow:0 20px 50px -20px rgba(47,75,255,.55)}
+@media (hover:hover){.coin:hover{transform:translateY(-4px);box-shadow:0 20px 50px -20px rgba(47,75,255,.55)}}
+.coin:active{transform:scale(.99)}
 .coin-top{display:flex;align-items:center;gap:.9rem}
 .logo{width:54px;height:54px;border-radius:16px;object-fit:cover;background:var(--panel-2);display:grid;place-items:center;font-weight:800;font-size:1.2rem;color:var(--blue-soft);flex-shrink:0;border:1px solid var(--line)}
 .coin-name{font-weight:700;font-size:1.05rem}
@@ -132,7 +137,10 @@ h3{font-size:1.1rem;letter-spacing:-.01em}
 .badge.new{color:var(--green);border-color:rgba(34,227,154,.35)}
 .badge.trending{color:#ffb547;border-color:rgba(255,181,71,.35)}
 .badge.graduated{color:var(--blue-soft);border-color:rgba(132,132,255,.4)}
-.coin-short{color:var(--muted);font-size:.93rem;margin:1rem 0 1.2rem;min-height:2.8em}
+.coin-short{color:var(--muted);font-size:.93rem;margin:1rem 0 .9rem;min-height:2.8em}
+.spark-wrap{position:relative;margin-bottom:1rem;border-radius:14px;background:#06060a;border:1px solid var(--line);padding:.5rem .4rem .3rem}
+.spark{display:block;width:100%;height:84px}
+.spark-label{position:absolute;top:.45rem;right:.6rem;font-size:.66rem;color:var(--muted);font-family:"JetBrains Mono",monospace;letter-spacing:.04em}
 .coin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding-top:1rem;border-top:1px solid var(--line)}
 .coin-stats small{display:block;color:var(--muted);font-size:.72rem}
 .coin-stats b{font-size:.92rem;font-family:"JetBrains Mono",monospace;font-weight:500}
@@ -213,3 +221,34 @@ h3{font-size:1.1rem;letter-spacing:-.01em}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .chart>span{padding:1.5rem;text-align:center}
+
+/* features */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.feature{padding:1.6rem}
+.f-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(47,75,255,.12);border:1px solid rgba(132,132,255,.3);color:var(--blue-soft);font-size:.95rem;font-weight:700;margin-bottom:1rem}
+.feature p{color:var(--muted);font-size:.93rem;margin-top:.4rem}
+/* coin highlights in the coin page */
+.m-high{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem;list-style:none}
+.m-high li{padding:.5rem .9rem;border-radius:99px;background:rgba(34,227,154,.08);border:1px solid rgba(34,227,154,.3);color:#bff5de;font-size:.85rem}
+.m-high li::before{content:"✓ ";color:var(--green)}
+
+/* ===== Phone: wider, easier to read ===== */
+@media (max-width:760px){
+  .section{padding:3.5rem .7rem}
+  .hero{padding:3.5rem .9rem 2rem}
+  .section-head{margin-bottom:1.8rem;padding:0 .4rem}
+  .grid{grid-template-columns:1fr;gap:.9rem}
+  .coin{padding:1.15rem}
+  .coin-name{font-size:1.15rem}
+  .coin-short{font-size:1rem;min-height:0}
+  .spark{height:110px}
+  .coin-stats b{font-size:1rem}
+  .features,.steps{gap:.8rem}
+  .toolbar{gap:.6rem}
+  .modal{padding:0;place-items:end stretch}
+  .modal-box{width:100%;max-height:96vh;border-radius:24px 24px 0 0;padding:1.2rem .9rem 1.6rem}
+  .chart{height:440px}
+  .m-actions .shiny{flex-basis:100%}
+  .footer{flex-direction:column}
+}
+.spark.big{width:100%;height:100%;padding:1rem}
