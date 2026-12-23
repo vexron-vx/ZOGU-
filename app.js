@@ -5,6 +5,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const isReal = (ca) => ca && ca.length > 30 && !ca.includes("PUT_");
   const live = {}; // ca -> market data from DexScreener
+  const candles = {}; // ca -> [{o,h,l,c}] hourly candles from GeckoTerminal
   let filter = "all", query = "";
 
   /* ---------- site info ---------- */
@@ -62,6 +63,7 @@
           <span class="badge ${esc(c.tag)}">${esc(c.tag)}</span>
         </div>
         <p class="coin-short">${esc(c.short)}</p>
+        <div class="spark-wrap"><canvas class="spark" data-i="${COINS.indexOf(c)}"></canvas><span class="spark-label">${candles[c.ca] ? "1H CANDLES" : "SAMPLE"}</span></div>
         <div class="coin-stats">
           <div><small>Price</small><b>${price(d.price)}</b></div>
           <div><small>MCap</small><b>${money(d.mcap)}</b></div>
@@ -71,8 +73,59 @@
       })
       .join("");
     $("#empty").hidden = list.length > 0;
+    drawAllCandles();
     observe();
   }
+
+
+  /* ---------- candle charts on the cards ---------- */
+  function sampleCandles(seed, n = 30) {
+    let x = seed * 9301 + 49297, p = 100;
+    const rnd = () => ((x = (x * 9301 + 49297) % 233280) / 233280);
+    return Array.from({ length: n }, () => {
+      const o = p, c = o * (1 + (rnd() - 0.47) * 0.08);
+      const h = Math.max(o, c) * (1 + rnd() * 0.05), l = Math.min(o, c) * (1 - rnd() * 0.05);
+      p = c; return { o, h, l, c };
+    });
+  }
+  function drawCandles(cv, data) {
+    const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    cv.width = w * dpr; cv.height = h * dpr;
+    const g = cv.getContext("2d"); g.scale(dpr, dpr); g.clearRect(0, 0, w, h);
+    const hi = Math.max(...data.map((d) => d.h)), lo = Math.min(...data.map((d) => d.l));
+    const y = (v) => 4 + (1 - (v - lo) / (hi - lo || 1)) * (h - 8);
+    const step = w / data.length, body = Math.max(2, step * 0.6);
+    g.strokeStyle = "rgba(255,255,255,.05)"; g.lineWidth = 1;
+    for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(0, (h / 4) * i); g.lineTo(w, (h / 4) * i); g.stroke(); }
+    data.forEach((d, i) => {
+      const xc = i * step + step / 2, up = d.c >= d.o;
+      g.strokeStyle = g.fillStyle = up ? "#22e39a" : "#ff4d6d";
+      g.beginPath(); g.moveTo(xc, y(d.h)); g.lineTo(xc, y(d.l)); g.stroke();
+      const top = y(Math.max(d.o, d.c)), bh = Math.max(1.5, Math.abs(y(d.o) - y(d.c)));
+      g.fillRect(xc - body / 2, top, body, bh);
+    });
+  }
+  function drawAllCandles() {
+    $$(".spark").forEach((cv) => {
+      const c = COINS[cv.dataset.i];
+      drawCandles(cv, candles[c.ca] || sampleCandles(Number(cv.dataset.i) + 3));
+    });
+  }
+  async function loadCandles() {
+    for (const c of COINS) {
+      const pool = live[c.ca]?.pair;
+      if (!pool) continue;
+      try {
+        const r = await fetch(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${pool}/ohlcv/hour?aggregate=1&limit=30`);
+        const j = await r.json();
+        const list = j?.data?.attributes?.ohlcv_list || [];
+        if (list.length > 2) candles[c.ca] = list.reverse().map(([t, o, h, l, cl]) => ({ o: +o, h: +h, l: +l, c: +cl }));
+      } catch (e) { console.warn("GeckoTerminal unavailable", e); }
+    }
+    render();
+  }
+  window.addEventListener("resize", () => drawAllCandles());
 
   /* ---------- top stats + ticker ---------- */
   function renderStats() {
@@ -110,7 +163,7 @@
         });
       } catch (e) { console.warn("DexScreener unavailable", e); }
     }
-    render(); renderStats();
+    render(); renderStats(); loadCandles();
   }
 
   /* ---------- modal ---------- */
@@ -119,11 +172,12 @@
     const real = isReal(c.ca);
     const chart = real
       ? `<iframe src="https://dexscreener.com/solana/${esc(d.pair || c.ca)}?embed=1&loadChartSettings=0&trades=0&tabs=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=1&chartType=usd&interval=15" title="${esc(c.name)} chart"></iframe>`
-      : `<span>Chart appears here once you add the contract address in coins.js</span>`;
+      : `<canvas class="spark big" data-i="${COINS.indexOf(c)}"></canvas>`;
     const tg = c.telegram || SITE.telegram, x = c.x || SITE.x;
     $("#modal-content").innerHTML = `
       <div class="m-head">${logoHTML(c)}<div><h2>${esc(c.name)}</h2><span class="coin-tick">$${esc(c.ticker)} · launched ${esc(c.launched || "")}</span></div></div>
       <p class="m-story">${esc(c.story)}</p>
+      ${(c.highlights || []).length ? `<ul class="m-high">${c.highlights.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
       <div class="ca"><code>${esc(c.ca)}</code><button class="copy" data-copy="${esc(c.ca)}">Copy CA</button></div>
       <div class="m-stats">
         <div><small>Price</small><b>${price(d.price)}</b></div>
@@ -139,6 +193,8 @@
         ${x ? `<a class="chip" href="${esc(x)}" target="_blank" rel="noopener">X ↗</a>` : ""}
       </div>`;
     $("#modal").hidden = false;
+    const big = $("#modal .spark.big");
+    if (big) drawCandles(big, sampleCandles(COINS.indexOf(c) + 3, 60));
     document.body.style.overflow = "hidden";
     history.replaceState(null, "", "#" + c.ticker);
   }
