@@ -3,14 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZOGU – The Most Suspicious Dog on Solana</title>
-<meta name="description" content="ZOGU is a meme coin on Solana. A fluffy dog in a top hat who watches the chart with a side-eye. No roadmap, no promises, just meme energy.">
-<meta property="og:title" content="ZOGU – The Most Suspicious Dog on Solana">
-<meta property="og:description" content="A fluffy dog in a top hat, side-eyeing the chart. Meme coin on Solana.">
-<meta property="og:image" content="logo.png">
+<title>ZOGU ($ZOGU) – The Most Suspicious Dog Meme Coin on Solana</title>
+<meta name="description" content="ZOGU ($ZOGU) is a community meme coin on Solana: a fluffy dog in a top hat who side-eyes the chart. Get the contract address, buy on Pump.fun and join the pack.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://zoguzog.vercel.app/">
+
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="ZOGU">
+<meta property="og:url" content="https://zoguzog.vercel.app/">
+<meta property="og:title" content="ZOGU ($ZOGU) – The Most Suspicious Dog on Solana">
+<meta property="og:description" content="A fluffy dog in a top hat, side-eyeing the chart. Community meme coin on Solana.">
+<meta property="og:image" content="https://zoguzog.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="logo.png">
+<meta name="twitter:title" content="ZOGU ($ZOGU) – The Most Suspicious Dog on Solana">
+<meta name="twitter:description" content="A fluffy dog in a top hat, side-eyeing the chart. Community meme coin on Solana.">
+<meta name="twitter:image" content="https://zoguzog.vercel.app/og-image.png">
+
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"ZOGU","alternateName":"$ZOGU","url":"https://zoguzog.vercel.app/","description":"ZOGU is a community meme coin on Solana.","image":"https://zoguzog.vercel.app/og-image.png"}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   @property --ga { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
   @property --gao { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
@@ -18,17 +39,18 @@
   @property --gs { syntax: "<color>"; initial-value: white; inherits: false; }
   @property --beam { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 
-  :root { --bg:#0b1220; --card:#111a2e; --line:#1f2a44; --gold:#f5b301; --gold2:#ffd666; --muted:#9aa4b8; }
+  :root { --bg:#0b1220; --card:#111a2e; --line:#1f2a44; --gold:#f5b301; --gold2:#ffd666; --muted:#a3adc2;
+          --head:"Fredoka", system-ui, sans-serif; --body:"Nunito", system-ui, sans-serif; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: #e8ecf5; line-height: 1.6; overflow-x: hidden; }
+  body { font-family: var(--body); background: var(--bg); color: #e8ecf5; line-height: 1.65; overflow-x: hidden; }
+  h1, h2, h3, .brand, .shiny, .num, .copy, .toast { font-family: var(--head); }
   a { color: inherit; text-decoration: none; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
-  /* Header */
   header { position: sticky; top: 0; z-index: 10; background: rgba(11,18,32,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.4rem; color: var(--gold); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.5rem; color: var(--gold); }
   .brand img { width: 42px; height: 42px; }
 
   /* Shiny button */
@@ -37,15 +59,15 @@
     --dur:3s; --tr:.8s cubic-bezier(.25,1,.5,1);
     isolation: isolate; position: relative; overflow: hidden; cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center;
-    padding: 1rem 2rem; font-size: 1.05rem; font-weight: 600; color: #fff;
-    border: 1px solid transparent; border-radius: 32px; font-family: inherit;
+    padding: 1rem 2rem; font-size: 1.1rem; font-weight: 600; letter-spacing: .3px; color: #fff;
+    border: 1px solid transparent; border-radius: 32px;
     background:
       linear-gradient(var(--base), var(--base)) padding-box,
       conic-gradient(from calc(var(--ga) - var(--gao)), transparent, var(--accent) var(--gp), var(--gs) calc(var(--gp)*2), var(--accent) calc(var(--gp)*3), transparent calc(var(--gp)*4)) border-box;
     box-shadow: inset 0 0 0 1px #1a1818;
     transition: var(--tr); transition-property: --gao, --gp, --gs;
   }
-  .shiny.small { padding: .6rem 1.3rem; font-size: .95rem; }
+  .shiny.small { padding: .55rem 1.4rem; font-size: 1rem; }
   .shiny.solid { --base: var(--gold); --accent: #fff3c4; color: #111; }
   .shiny::before, .shiny::after, .shiny span::before { content: ""; pointer-events: none; position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: -1; }
   .shiny:active { translate: 0 1px; }
@@ -82,27 +104,26 @@
   .beam > .inner { position: relative; border-radius: 19px; background: var(--card); padding: 24px; height: 100%; }
   @keyframes beam { to { --beam: 360deg; } }
 
-  /* Hero */
   .hero { text-align: center; padding: 50px 0 30px; }
-  .hero-logo { width: min(300px, 72vw); filter: drop-shadow(0 0 40px rgba(245,179,1,.35)); animation: float 4s ease-in-out infinite; }
+  .hero-logo { width: min(300px, 72vw); height: auto; filter: drop-shadow(0 0 40px rgba(245,179,1,.35)); animation: float 4s ease-in-out infinite; }
   @keyframes float { 50% { transform: translateY(-12px) rotate(-2deg); } }
-  .hero h1 { font-size: clamp(3rem, 12vw, 5.5rem); font-weight: 900; color: var(--gold); letter-spacing: 2px; line-height: 1.1; margin-top: 16px; }
-  .hero p { color: var(--muted); font-size: 1.2rem; margin: 8px 0 28px; }
+  .hero h1 { font-size: clamp(3.2rem, 13vw, 6rem); font-weight: 700; color: var(--gold); letter-spacing: 1px; line-height: 1.05; margin-top: 16px; }
+  .hero p { color: var(--muted); font-size: 1.2rem; font-weight: 600; margin: 8px 0 28px; }
   .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
   .ca { margin: 28px auto 0; max-width: 520px; }
   .ca .inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
-  .ca code { font-size: .9rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .copy { background: none; border: 0; color: var(--gold); cursor: pointer; font-weight: 600; font-size: .9rem; }
+  .ca code { font-family: ui-monospace, Menlo, monospace; font-size: .9rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .copy { background: none; border: 0; color: var(--gold); cursor: pointer; font-weight: 600; font-size: 1rem; }
 
   section { padding: 30px 0; }
-  h2 { font-size: 2rem; color: var(--gold); margin-bottom: 16px; }
-  .about p { color: var(--muted); font-size: 1.05rem; }
+  h2 { font-size: 2.1rem; font-weight: 700; color: var(--gold); margin-bottom: 16px; }
+  .about p { color: var(--muted); font-size: 1.08rem; }
   .socials, .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .step .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: #111; font-weight: 800; margin-bottom: 10px; }
-  .step h3 { margin-bottom: 6px; }
-  .step p { color: var(--muted); font-size: .95rem; }
-  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 30px 20px 40px; border-top: 1px solid var(--line); margin-top: 20px; }
-  .toast { position: fixed; bottom: 24px; left: 50%; translate: -50% 20px; background: var(--gold); color: #111; padding: 10px 20px; border-radius: 30px; font-weight: 700; opacity: 0; transition: .3s; pointer-events: none; }
+  .step .num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--gold); color: #111; font-weight: 700; margin-bottom: 10px; }
+  .step h3 { font-weight: 600; font-size: 1.25rem; margin-bottom: 6px; }
+  .step p { color: var(--muted); font-size: .98rem; }
+  footer { text-align: center; color: var(--muted); font-size: .88rem; padding: 30px 20px 40px; border-top: 1px solid var(--line); margin-top: 20px; }
+  .toast { position: fixed; bottom: 24px; left: 50%; translate: -50% 20px; background: var(--gold); color: #111; padding: 10px 22px; border-radius: 30px; font-weight: 600; opacity: 0; transition: .3s; pointer-events: none; }
   .toast.show { opacity: 1; translate: -50% 0; }
 
   @media (max-width: 700px) {
@@ -118,16 +139,16 @@
 
 <header>
   <div class="wrap">
-    <a href="#" class="brand"><img src="logo.png" alt="ZOGU logo"> ZOGU</a>
+    <a href="/" class="brand"><img src="/logo.png" alt="ZOGU logo" width="42" height="42"> ZOGU</a>
     <a href="PUMP_FUN_LINK" target="_blank" rel="noopener" class="shiny small solid"><span>Buy</span></a>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero">
-    <img class="hero-logo" src="logo.png" alt="ZOGU – a fluffy dog with a top hat on a gold coin">
+    <img class="hero-logo" src="/logo.png" alt="ZOGU meme coin logo – a fluffy dog in a top hat on a gold coin" width="300" height="300">
     <h1>ZOGU</h1>
-    <p>The most suspicious dog on Solana 👀</p>
+    <p>The most suspicious dog meme coin on Solana 👀</p>
     <div class="btns">
       <a href="PUMP_FUN_LINK" target="_blank" rel="noopener" class="shiny solid"><span>Buy on Pump.fun ↗</span></a>
       <button class="shiny" onclick="copyCA()"><span>Copy Contract ⧉</span></button>
@@ -140,14 +161,14 @@
     </div>
   </section>
 
-  <section class="about">
+  <section class="about" id="about">
     <div class="beam"><div class="inner">
-      <h2>About</h2>
-      <p>Meet ZOGU 🐕🎩, the most suspicious dog on Solana. He doesn't bark, he doesn't beg, he just watches the chart with that side-eye and a fancy top hat. No roadmap, no fake promises, just pure meme energy and a community of dog lovers. If you've ever been judged by your own dog, you already know ZOGU. Welcome to the pack.</p>
+      <h2>What is ZOGU?</h2>
+      <p>Meet ZOGU ($ZOGU) 🐕🎩, the most suspicious dog on Solana. He doesn't bark, he doesn't beg, he just watches the chart with that side-eye and a fancy top hat. No roadmap, no fake promises, just pure meme energy and a community of dog lovers. If you've ever been judged by your own dog, you already know ZOGU. Welcome to the pack.</p>
     </div></div>
   </section>
 
-  <section>
+  <section id="community">
     <h2>Community</h2>
     <div class="socials">
       <a href="X_LINK" target="_blank" rel="noopener" class="shiny"><span>𝕏 Twitter</span></a>
@@ -156,8 +177,8 @@
     </div>
   </section>
 
-  <section>
-    <h2>How to buy</h2>
+  <section id="how-to-buy">
+    <h2>How to buy ZOGU</h2>
     <div class="grid3">
       <div class="beam step"><div class="inner"><div class="num">1</div><h3>Get Phantom</h3><p>Download the Phantom wallet on your phone or browser.</p></div></div>
       <div class="beam step"><div class="inner"><div class="num">2</div><h3>Get SOL</h3><p>Buy some SOL and send it to your Phantom wallet.</p></div></div>
